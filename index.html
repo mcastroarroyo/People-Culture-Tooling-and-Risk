@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACME Corporation - Agentic Readiness Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .kpi-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            text-align: center;
+            border-left: 5px solid #0a9396;
+        }
+        .flow-step {
+            position: relative;
+            padding: 1rem;
+            background-color: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+        .flow-arrow {
+            position: absolute;
+            top: 50%;
+            right: -2.25rem;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            color: #94a3b8;
+        }
+         .flow-arrow-down {
+            position: absolute;
+            bottom: -2.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <header class="bg-[#005f73] text-white p-8 text-center">
+        <h1 class="text-4xl md:text-5xl font-extrabold mb-2">ACME Corporation's Agentic AI Journey</h1>
+        <p class="text-lg md:text-xl text-[#e9d8a6]">A Visual Report on Readiness for Transformation</p>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="people-culture" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-2 text-[#005f73]">Chapter 8: People & Culture</h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-12">The success of agentic AI hinges on our people. This section assesses our organizational readiness, cultural dynamics, and the path to upskilling our workforce for an AI-augmented future.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold mb-4 text-center">Change Management: Lessons from the Past</h3>
+                    <p class="text-gray-600 mb-6 text-center">Our history with technology rollouts provides a clear playbook. Success is driven by user-centric value, while failure stems from top-down mandates that create friction.</p>
+                    <div class="chart-container h-[300px] md:h-[350px]">
+                        <canvas id="changeManagementChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold mb-4 text-center">Current Employee Sentiment</h3>
+                     <p class="text-gray-600 mb-6 text-center">While generally open to new tools, our workforce exhibits signs of change fatigue. New AI tools must provide immediate, undeniable value to overcome passive resistance.</p>
+                    <div class="chart-container h-[300px] md:h-[350px]">
+                        <canvas id="sentimentChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="md:col-span-2 bg-white rounded-lg shadow-md p-6">
+                     <h3 class="text-xl font-bold mb-4 text-center">The "Innovative but Cautious" Paradox</h3>
+                     <p class="text-gray-600 mb-6 max-w-3xl mx-auto text-center">A disconnect exists between executive ambition for rapid innovation and the operational reality of cautious, frontline teams. Our AI strategy must bridge this gap by delivering tangible "quality of life" improvements to build trust from the ground up.</p>
+                     <div class="chart-container h-[350px] md:h-[400px]">
+                        <canvas id="cultureChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="md:col-span-2 bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold mb-4 text-center">The Future of Work: Role Transformations</h3>
+                    <p class="text-gray-600 mb-8 max-w-3xl mx-auto text-center">Agentic AI will not replace jobs but will reshape them, automating monotonous tasks and elevating employees to focus on strategic, high-value work.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="flex flex-col items-center">
+                            <h4 class="text-lg font-semibold text-[#0a9396]">AP Clerk</h4>
+                            <div class="w-full p-4 my-2 bg-red-50 border border-red-200 rounded-lg">
+                                <p class="font-bold text-red-700 text-center">Before AI</p>
+                                <p class="text-sm text-gray-700 text-center">Manual data entry, chasing approvals.</p>
+                            </div>
+                            <div class="text-2xl font-bold my-2 text-[#ee9b00]">→</div>
+                             <div class="w-full p-4 my-2 bg-green-50 border border-green-200 rounded-lg">
+                                <p class="font-bold text-green-700 text-center">After AI</p>
+                                <p class="text-sm text-gray-700 text-center">Financial analyst, exception handler.</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <h4 class="text-lg font-semibold text-[#0a9396]">Salesperson</h4>
+                            <div class="w-full p-4 my-2 bg-red-50 border border-red-200 rounded-lg">
+                                <p class="font-bold text-red-700 text-center">Before AI</p>
+                                <p class="text-sm text-gray-700 text-center">Admin tasks, manual data logging.</p>
+                            </div>
+                             <div class="text-2xl font-bold my-2 text-[#ee9b00]">→</div>
+                             <div class="w-full p-4 my-2 bg-green-50 border border-green-200 rounded-lg">
+                                <p class="font-bold text-green-700 text-center">After AI</p>
+                                <p class="text-sm text-gray-700 text-center">Strategic relationship builder.</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <h4 class="text-lg font-semibold text-[#0a9396]">HR Coordinator</h4>
+                            <div class="w-full p-4 my-2 bg-red-50 border border-red-200 rounded-lg">
+                                <p class="font-bold text-red-700 text-center">Before AI</p>
+                                <p class="text-sm text-gray-700 text-center">Manual onboarding task tracking.</p>
+                            </div>
+                             <div class="text-2xl font-bold my-2 text-[#ee9b00]">→</div>
+                             <div class="w-full p-4 my-2 bg-green-50 border border-green-200 rounded-lg">
+                                <p class="font-bold text-green-700 text-center">After AI</p>
+                                <p class="text-sm text-gray-700 text-center">Orchestrator of new-hire experience.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ai-tooling" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-2 text-[#005f73]">Chapter 9: AI Tooling & Usage</h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-12">This section assesses our current AI maturity, details the proposed agentic solutions, and presents a prioritized roadmap for implementation.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div class="kpi-card">
+                    <h3 class="text-lg font-semibold mb-2">AI Maturity Level</h3>
+                    <p class="text-5xl font-extrabold text-[#ca6702]">Nascent</p>
+                    <p class="text-gray-500 mt-2">No formal AI/RPA solutions in production.</p>
+                </div>
+                <div class="kpi-card">
+                    <h3 class="text-lg font-semibold mb-2">Primary Challenge</h3>
+                    <p class="text-5xl font-extrabold text-[#ae2012]">Shadow AI</p>
+                    <p class="text-gray-500 mt-2">Uncontrolled use of public GenAI tools.</p>
+                </div>
+                <div class="kpi-card">
+                    <h3 class="text-lg font-semibold mb-2">Key Skill Gap</h3>
+                    <p class="text-5xl font-extrabold text-[#bb3e03]">MLOps</p>
+                    <p class="text-gray-500 mt-2">No dedicated AI/ML Engineers on staff.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                 <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold mb-4 text-center">Use Case Prioritization by Impact Score</h3>
+                    <p class="text-gray-600 mb-6 text-center">Based on a multi-factor analysis including business impact (TII Score), feasibility, and ROI, we have a clear path for our initial AI investments.</p>
+                    <div class="chart-container">
+                        <canvas id="useCaseChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold mb-4 text-center">Recommended Implementation Phases</h3>
+                    <p class="text-gray-600 mb-6 text-center">Our rollout strategy focuses on a quick win to build momentum, followed by expansion into other high-value areas.</p>
+                    <div class="space-y-6">
+                        <div class="p-4 rounded-lg border-2 border-[#ee9b00] bg-[#ee9b00]/10">
+                            <h4 class="font-bold text-lg text-[#ca6702]">Phase 1 (Quick Win)</h4>
+                            <p class="font-semibold">Autonomous Invoice Processing (FIN-01)</p>
+                            <p class="text-sm text-gray-700">Highest TII score and a projected >2x ROI in 18 months. This project will build foundational data integration skills.</p>
+                        </div>
+                        <div class="p-4 rounded-lg border-2 border-[#0a9396] bg-[#0a9396]/10">
+                            <h4 class="font-bold text-lg text-[#005f73]">Phase 2 (Expansion)</h4>
+                            <p class="font-semibold">Intelligent Sales Assistant (SLS-01) & Agentic Onboarding (HR-01)</p>
+                            <p class="text-sm text-gray-700">Leverage new capabilities and modern systems (new CRM, Workday) to expand automation to Sales and HR.</p>
+                        </div>
+                        <div class="p-4 rounded-lg border-2 border-[#9b2226] bg-[#9b2226]/10">
+                            <h4 class="font-bold text-lg text-[#ae2012]">Phase 3 (Transformation)</h4>
+                            <p class="font-semibold">Predictive Forecasting & Complex Workflows</p>
+                            <p class="text-sm text-gray-700">Tackle more advanced projects that require greater data maturity and the advanced AI skills developed in prior phases.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="risk-assessment" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-2 text-[#005f73]">Chapter 10: Risk Assessment & Governance</h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-12">A successful transformation requires a governance framework as sophisticated as the technology it oversees. We must proactively manage security, compliance, ethical, and cultural risks.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold mb-4 text-center">Initial Risk Assessment of Pilot Projects</h3>
+                    <p class="text-gray-600 mb-6 text-center">We've assessed our initial projects by likelihood and potential impact to prioritize mitigation efforts. Financial process automation carries the highest initial risk due to security concerns.</p>
+                    <div class="chart-container">
+                        <canvas id="riskBubbleChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold mb-4 text-center">Critical Risk: No Governance</h3>
+                    <p class="text-gray-600 mb-6 text-center">The single most critical risk is the complete absence of a formal AI governance framework. This foundational vulnerability must be addressed immediately.</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <span class="text-red-500 text-2xl mr-3">⚠️</span>
+                            <div><span class="font-bold">Security:</span> Incident Response Plan is not updated for AI-specific threats.</div>
+                        </li>
+                         <li class="flex items-start">
+                            <span class="text-red-500 text-2xl mr-3">⚠️</span>
+                            <div><span class="font-bold">Compliance:</span> High risk of GDPR or SOC 2 violations without purpose-built controls.</div>
+                        </li>
+                         <li class="flex items-start">
+                            <span class="text-red-500 text-2xl mr-3">⚠️</span>
+                            <div><span class="font-bold">Ethics:</span> No process to detect or mitigate algorithmic bias in models like lead scoring.</div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="md:col-span-2 bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold mb-4 text-center">Proposed Governance & Risk Mitigation Flow</h3>
+                    <p class="text-gray-600 mb-8 max-w-3xl mx-auto text-center">We will establish a continuous, stage-gated process to ensure all AI projects are secure, compliant, and aligned with our ethical principles before deployment.</p>
+                    <div class="relative flex flex-col md:flex-row justify-around items-center space-y-8 md:space-y-0 md:space-x-4">
+                        <div class="flow-step w-full md:w-1/4">
+                            <h4 class="font-bold text-[#005f73]">1. Project Proposal</h4>
+                            <p class="text-sm">A new AI use case is proposed by a business unit.</p>
+                            <div class="hidden md:block flow-arrow">→</div>
+                            <div class="block md:hidden flow-arrow-down">↓</div>
+                        </div>
+                        <div class="flow-step w-full md:w-1/4">
+                             <h4 class="font-bold text-[#005f73]">2. Risk Tiering</h4>
+                            <p class="text-sm">Project is classified (e.g., High, Medium, Low risk) based on potential impact.</p>
+                            <div class="hidden md:block flow-arrow">→</div>
+                             <div class="block md:hidden flow-arrow-down">↓</div>
+                        </div>
+                        <div class="flow-step w-full md:w-1/4">
+                             <h4 class="font-bold text-[#005f73]">3. AI Governance Committee Review</h4>
+                             <p class="text-sm">Cross-functional body reviews security, legal, and ethical compliance.</p>
+                             <div class="hidden md:block flow-arrow">→</div>
+                             <div class="block md:hidden flow-arrow-down">↓</div>
+                        </div>
+                         <div class="flow-step w-full md:w-1/4 bg-[#ee9b00]/20 border-[#ee9b00]">
+                             <h4 class="font-bold text-[#ca6702]">4. S&CRA Stage Gate</h4>
+                             <p class="text-sm">For High-Risk projects, deployment is blocked until the underlying platform passes a security audit.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#005f73] text-white p-4 text-center text-sm">
+        <p>ACME Corporation Agentic Readiness Report | Confidential & Proprietary</p>
+    </footer>
+
+    <script>
+        const brilliantBlues = {
+            darkBlue: '#005f73',
+            teal: '#0a9396',
+            lightTeal: '#94d2bd',
+            sand: '#e9d8a6',
+            gold: '#ee9b00',
+            orange: '#ca6702',
+            burntOrange: '#bb3e03',
+            red: '#ae2012',
+            darkRed: '#9b2226'
+        };
+
+        function wrapLabel(str, maxWidth) {
+            if (str.length <= maxWidth) {
+                return str;
+            }
+            const words = str.split(' ');
+            let lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + word).length > maxWidth) {
+                    lines.push(currentLine.trim());
+                    currentLine = '';
+                }
+                currentLine += word + ' ';
+            }
+            lines.push(currentLine.trim());
+            return lines;
+        }
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+        
+        const commonChartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'top',
+                    labels: {
+                        font: {
+                            family: 'Inter',
+                        }
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    ticks: {
+                        font: { family: 'Inter' }
+                    },
+                    grid: {
+                        display: false
+                    }
+                },
+                y: {
+                     ticks: {
+                        font: { family: 'Inter' }
+                    },
+                    grid: {
+                        color: '#e2e8f0'
+                    }
+                }
+            }
+        };
+
+        new Chart(document.getElementById('changeManagementChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Executive Sponsorship', 'User Value Proposition', 'Training & Support', 'User Interface (UI)'],
+                datasets: [
+                    {
+                        label: 'Salesforce (Success)',
+                        data: [90, 95, 85, 80],
+                        backgroundColor: brilliantBlues.teal,
+                        borderColor: brilliantBlues.darkBlue,
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Expense Tool (Failure)',
+                        data: [30, 20, 25, 35],
+                        backgroundColor: brilliantBlues.red,
+                        borderColor: brilliantBlues.darkRed,
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: { ...commonChartOptions }
+        });
+
+        new Chart(document.getElementById('sentimentChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Generally Open to New Tools', 'Passive Resistance / Change Fatigue'],
+                datasets: [{
+                    label: 'Employee Sentiment',
+                    data: [65, 35],
+                    backgroundColor: [brilliantBlues.lightTeal, brilliantBlues.orange],
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                 plugins: {
+                    legend: { position: 'bottom', labels: { font: { family: 'Inter' }}},
+                    tooltip: { callbacks: { title: tooltipTitleCallback }},
+                    title: { display: false }
+                }
+            }
+        });
+        
+        new Chart(document.getElementById('cultureChart'), {
+            type: 'radar',
+            data: {
+                labels: ['Speed of Execution', 'Risk Appetite', 'Process Flexibility', 'Data-Driven Decisions', 'Cross-Functional Collaboration'],
+                datasets: [{
+                    label: 'Executive Ambition',
+                    data: [9, 8, 7, 9, 8],
+                    fill: true,
+                    backgroundColor: 'rgba(10, 147, 150, 0.2)',
+                    borderColor: brilliantBlues.teal,
+                    pointBackgroundColor: brilliantBlues.teal,
+                }, {
+                    label: 'Operational Reality',
+                    data: [4, 3, 3, 6, 4],
+                    fill: true,
+                    backgroundColor: 'rgba(238, 155, 0, 0.2)',
+                    borderColor: brilliantBlues.gold,
+                    pointBackgroundColor: brilliantBlues.gold,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top', labels: { font: { family: 'Inter' }}},
+                    tooltip: { callbacks: { title: tooltipTitleCallback }}
+                },
+                scales: {
+                    r: {
+                        angleLines: { color: '#e2e8f0' },
+                        grid: { color: '#e2e8f0' },
+                        pointLabels: { font: { size: 12, family: 'Inter' } },
+                        ticks: { backdropColor: '#f8fafc', color: '#64748b' },
+                        suggestedMin: 0,
+                        suggestedMax: 10
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('useCaseChart'), {
+            type: 'bar',
+            data: {
+                labels: [
+                    wrapLabel('Invoice Processing (FIN-01)', 16),
+                    wrapLabel('Sales Assistant (SLS-01)', 16),
+                    wrapLabel('Predictive Forecasting (SLS-02)', 16),
+                    wrapLabel('Financial Close (FIN-02)', 16),
+                    wrapLabel('Onboarding Coordinator (HR-01)', 16),
+                    wrapLabel('Talent Acquisition (HR-02)', 16)
+                ],
+                datasets: [{
+                    label: 'Overall TII Score',
+                    data: [4.65, 4.55, 4.40, 4.20, 3.90, 3.55],
+                    backgroundColor: [
+                        brilliantBlues.gold, brilliantBlues.teal, brilliantBlues.lightTeal,
+                        brilliantBlues.sand, brilliantBlues.orange, brilliantBlues.burntOrange
+                    ],
+                    borderColor: brilliantBlues.darkBlue,
+                    borderWidth: 1
+                }]
+            },
+            options: { 
+                ...commonChartOptions,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        ...commonChartOptions.scales.x,
+                        title: { display: true, text: 'TII Score', font: { family: 'Inter', weight: 'bold' } }
+                    },
+                    y: { ...commonChartOptions.scales.y, grid: { display: false } }
+                },
+                plugins: { ...commonChartOptions.plugins, legend: { display: false } }
+            }
+        });
+        
+        new Chart(document.getElementById('riskBubbleChart'), {
+            type: 'bubble',
+            data: {
+                datasets: [{
+                    label: 'FIN-01 (Invoice)',
+                    data: [{x: 2, y: 3, r: 15}],
+                    backgroundColor: 'rgba(174, 32, 18, 0.7)',
+                    borderColor: brilliantBlues.darkRed,
+                }, {
+                    label: 'SLS-01 (Sales)',
+                    data: [{x: 2, y: 2, r: 10}],
+                     backgroundColor: 'rgba(238, 155, 0, 0.7)',
+                    borderColor: brilliantBlues.gold,
+                }, {
+                    label: 'HR-01 (Onboarding)',
+                    data: [{x: 1, y: 3, r: 10}],
+                    backgroundColor: 'rgba(10, 147, 150, 0.7)',
+                    borderColor: brilliantBlues.teal,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top', labels: { font: { family: 'Inter' }}},
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                label += `(Likelihood: ${context.parsed.x}, Impact: ${context.parsed.y})`;
+                                return label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Likelihood (1=Low, 3=High)', font: { family: 'Inter', weight: 'bold' } },
+                        min: 0,
+                        max: 4,
+                        ticks: { stepSize: 1 }
+                    },
+                    y: {
+                        title: { display: true, text: 'Impact (1=Low, 3=High)', font: { family: 'Inter', weight: 'bold' } },
+                        min: 0,
+                        max: 4,
+                        ticks: { stepSize: 1 }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
